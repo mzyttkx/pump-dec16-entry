@@ -252,7 +252,11 @@ function exitOrders(state: BotState, now: number, pendingSells: Set<Pubkey>): Or
     const stoppedOut = ratio <= STOP_LOSS_RATIO;
     const trailedOut =
       meta !== undefined && meta.peakRatio >= TRAIL_ARM_RATIO && ratio <= meta.peakRatio * (1 - TRAIL_FRACTION);
-    const distributing = Number.isFinite(fadeNet) && fadeNet <= FADE_NET_SOL;
+    // Negative flow only forces an exit before the trailing stop is armed;
+    // once a position has run, a noisy fade window should not override the
+    // trail, which already caps how much of the move we give back.
+    const distributing =
+      Number.isFinite(fadeNet) && fadeNet <= FADE_NET_SOL && (meta === undefined || meta.peakRatio < TRAIL_ARM_RATIO);
     const timedOut = now - entrySlot >= MAX_HOLD_SLOTS;
     if (stoppedOut || trailedOut || distributing || timedOut) {
       orders.push({ side: 'sell', mint, token_amount: holding.token_amount, max_slippage_bps: 10000 });
