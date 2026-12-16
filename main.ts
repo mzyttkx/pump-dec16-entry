@@ -10,10 +10,10 @@
 //
 // Qualification, all from the tape we keep per mint:
 //   - a prior range high exists (prints older than the retest window);
-//   - the recent high exceeded that range high by at least 8% (a real break,
+//   - the recent high exceeded that range high by at least 12% (a real break,
 //     not a drift through it);
 //   - the last price is still at or above 97% of the range high, i.e. the
-//     retest held, but no more than 25% above it, i.e. we are not chasing;
+//     retest held, but no more than 15% above it, i.e. we are not chasing;
 //   - short-window buy flow accelerated versus the tape baseline and comes
 //     from at least seven distinct buyers with no single buyer over half.
 // Entries are 0.02 SOL, one per mint, never averaged down.
@@ -43,10 +43,10 @@ const MIN_COUNTED_BUY = 10_000_000n; // 0.01 SOL guardrail floor
 const TAPE_SLOTS = 320; // how much tape we keep per mint
 const RETEST_WINDOW = 40; // recent prints judged against the prior range
 const MIN_AGE_SLOTS = 600;
-const MIN_BREAKOUT = 0.08; // recent high >= range high * 1.08
+const MIN_BREAKOUT = 0.12; // recent high >= range high * 1.12
 const RETEST_FLOOR = 0.97; // last price >= range high * 0.97 (level held)
-const MAX_EXTENSION = 1.25; // last price <= range high * 1.25 (not chasing)
-const MIN_ACCELERATION = 3.0; // short buy rate vs tape baseline buy rate
+const MAX_EXTENSION = 1.15; // last price <= range high * 1.15 (not chasing)
+const MIN_ACCELERATION = 4.0; // short buy rate vs tape baseline buy rate
 const MIN_SHORT_BUYERS = 7;
 const MAX_TOP_BUYER_SHARE = 0.5;
 const MIN_REAL_RESERVE_SOL = 3;
