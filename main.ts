@@ -16,7 +16,7 @@
 //     retest held, but no more than 15% above it, i.e. we are not chasing;
 //   - short-window buy flow accelerated versus the tape baseline and comes
 //     from at least seven distinct buyers with no single buyer over half.
-// Entries are 0.02 SOL, one per mint, never averaged down.
+// Entries are 0.015 SOL, one per mint, never averaged down.
 //
 // Exits: a failed retest usually keeps sliding, so the stop is -12%; half
 // comes off at 1.6x, a 12% trailing stop arms at +18%, sharply negative
@@ -46,12 +46,12 @@ const MIN_AGE_SLOTS = 600;
 const MIN_BREAKOUT = 0.12; // recent high >= range high * 1.12
 const RETEST_FLOOR = 0.97; // last price >= range high * 0.97 (level held)
 const MAX_EXTENSION = 1.15; // last price <= range high * 1.15 (not chasing)
-const MIN_ACCELERATION = 4.0; // short buy rate vs tape baseline buy rate
+const MIN_ACCELERATION = 5.0; // short buy rate vs tape baseline buy rate
 const MIN_SHORT_BUYERS = 7;
 const MAX_TOP_BUYER_SHARE = 0.5;
 const MIN_REAL_RESERVE_SOL = 3;
 const MAX_REAL_RESERVE_SOL = 60;
-const STAKE_SOL = 0.02;
+const STAKE_SOL = 0.015;
 const BUY_SLIPPAGE_BPS = 1500;
 
 // Exits.
